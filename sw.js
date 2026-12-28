@@ -5,7 +5,7 @@
  * Cache-Control: max-age=600 HTTP 缓存，避免拉到 10 分钟前的旧 app.js。
  * 缓存版本号随大改递增；更改本文件时请同步递增下方 CACHE 与 app.js 中的注册版本号。
  */
-const CACHE = 'wtb-v9';
+const CACHE = 'wtb-v10';
 const SHELL = ['./', './index.html', './assets/styles.css', './assets/app.js', './assets/config.js', './assets/icon.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

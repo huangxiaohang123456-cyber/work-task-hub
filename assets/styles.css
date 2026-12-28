@@ -71,7 +71,7 @@ label input:focus,label select:focus,label textarea:focus{outline:none;border-co
 .me-display{font-size:13px;opacity:.92}
 
 /* ---------- 页面容器 ---------- */
-.pages{padding:14px 14px 96px}
+.pages{padding:14px 14px 100px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .page{display:none;animation:fade .2s ease}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -157,23 +157,32 @@ label input:focus,label select:focus,label textarea:focus{outline:none;border-co
 .trend .col .col-num{font-size:11px;font-weight:700;color:var(--text)}
 .trend .col .col-lab{font-size:10px;color:var(--muted);white-space:nowrap}
 
-/* ---------- 底部 Tab 栏 ---------- */
+/* ---------- 底部 Tab 栏：悬浮毛玻璃胶囊（iOS / Android / 桌面适配） ---------- */
 .tabbar{
-  position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
-  background:#fff;border-top:1px solid var(--line);
-  padding:8px 0 calc(8px + env(safe-area-inset-bottom));
-  box-shadow:0 -2px 12px rgba(16,24,40,.06);
+  position:fixed;left:12px;right:12px;bottom:10px;
+  bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:4px;
+  padding:6px;border-radius:26px;
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 8px 28px rgba(16,24,40,.14),0 2px 8px rgba(16,24,40,.06),inset 0 1px 0 rgba(255,255,255,.55);
 }
-.tab{flex:1;display:flex;justify-content:center;align-items:flex-start;color:var(--muted);font-size:11px;font-weight:600;padding:6px 0}
-.tab-inner{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 16px;border-radius:14px;transition:background .15s,color .15s,transform .15s}
+/* 不支持毛玻璃的旧安卓 / 旧 WebView：提高底色不透明度，保证文字清晰 */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .tabbar{background:rgba(255,255,255,.94)}
+}
+.tab{flex:1;display:flex;justify-content:center;align-items:center;color:var(--muted);font-size:11px;font-weight:600;padding:4px 0}
+.tab-inner{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:18px;transition:background .18s,color .18s,transform .18s}
 .tab .ico{font-size:20px;line-height:1}
 .tab.active{color:var(--primary)}
-.tab.active .tab-inner{background:var(--primary-l);font-weight:800}
+.tab.active .tab-inner{background:rgba(242,128,47,.16);font-weight:800}
 .tab.active .ico{transform:scale(1.12)}
 
 /* ---------- 悬浮添加按钮 ---------- */
 .fab{
-  position:fixed;right:18px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:31;
+  position:fixed;right:20px;bottom:88px;
+  bottom:calc(88px + env(safe-area-inset-bottom));z-index:31;
   width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;
   font-size:30px;line-height:1;box-shadow:0 6px 18px rgba(242,128,47,.45);
   display:flex;align-items:center;justify-content:center;transition:.15s;
@@ -224,4 +233,7 @@ label input:focus,label select:focus,label textarea:focus{outline:none;border-co
   .modal{align-items:center}
   .modal-card{border-radius:18px}
   .pages{max-width:860px;margin:0 auto}
+  /* 电脑端：胶囊居中悬浮，宽度收敛，避免被拉成通栏 */
+  .tabbar{left:0;right:0;bottom:18px;margin:0 auto;width:min(460px,calc(100% - 32px));border-radius:30px;padding:7px}
+  .fab{right:24px;bottom:96px}
 }
